@@ -1,8 +1,6 @@
 import { site } from '@/content/site';
 import IconButton from './IconButton';
 
-// Inline, not an icon package: two icons do not justify a dependency, and a
-// remote sprite would be one more thing that can fail to load.
 function LinkedInIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" className="size-5" aria-hidden="true">
@@ -15,6 +13,14 @@ function GitHubIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" className="size-5" aria-hidden="true">
       <path d="M12 .3a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.23c-3.34.72-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .3z" />
+    </svg>
+  );
+}
+
+function SubstackIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className="size-5" aria-hidden="true">
+      <path d="M1.5 0h21v2.84h-21zM1.5 5.19h21v2.84h-21zM1.5 10.36h21V24L12 18.14 1.5 24z" />
     </svg>
   );
 }
@@ -39,6 +45,15 @@ export default function SocialLinks({ className = '' }: { className?: string }) 
         className="text-muted transition-colors duration-180 hover:text-accent"
       >
         <GitHubIcon />
+      </IconButton>
+      <IconButton
+        href={site.links.substack}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Substack"
+        className="text-muted transition-colors duration-180 hover:text-accent"
+      >
+        <SubstackIcon />
       </IconButton>
     </nav>
   );

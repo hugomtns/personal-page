@@ -15,9 +15,17 @@ describe('SocialLinks', () => {
     );
   });
 
-  it('renders exactly two links — no per-project repo links', () => {
+  it('opens the Substack publication in a new tab', () => {
     render(<SocialLinks />);
-    expect(screen.getAllByRole('link')).toHaveLength(2);
+    const substack = screen.getByRole('link', { name: 'Substack' });
+    expect(substack).toHaveAttribute('href', 'https://hugommartins.substack.com');
+    expect(substack).toHaveAttribute('target', '_blank');
+    expect(substack).toHaveAttribute('rel', 'noopener noreferrer');
+  });
+
+  it('renders exactly three links with no per-project repo links', () => {
+    render(<SocialLinks />);
+    expect(screen.getAllByRole('link')).toHaveLength(3);
   });
 
   it('never exposes an email address or phone number', () => {
